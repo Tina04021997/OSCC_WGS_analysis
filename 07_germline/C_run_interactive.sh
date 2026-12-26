@@ -58,4 +58,3 @@ for c in ${COHORTS}; do
 done
 echo
 echo "All done ($(date)). Summary:"
-bash C_check.sh ${COHORTS}
