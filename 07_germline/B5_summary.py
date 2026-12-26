@@ -4,7 +4,7 @@ and the APOBEC3A/3B deletion (read-depth copy-number call).
 
 Reads, for each cohort (nothing is recalculated, nothing existing is modified):
   <COHORT>/<COHORT>.txt                                              patient list (column 1)
-  <COHORT>/joint_vcf/<COHORT>_rs671_genotypes.txt                    from 3_rs671.sh
+  <COHORT>/joint_vcf/<COHORT>_rs671_genotypes.txt                    optional; bcftools query, see RS671_REF below
   <COHORT>/joint_vcf_APOBEC/<COHORT>_rs1014971_genotypes.tsv         from B4_rs1014971.sh
   <COHORT>/joint_vcf_APOBEC/<COHORT>_APOBEC3AB_deletion_status.tsv   from B3_rs12628403.sh
   profile_TW_OSCC.txt, profile_TCGA_OSCC.txt, profile_Mutograph_OSCC.txt   (in the workdir; columns
@@ -33,7 +33,8 @@ PROFILES = {"NIH_OSCC": "profile_TW_OSCC.txt",
             "TCGA_OSCC": "profile_TCGA_OSCC.txt",
             "Mutograph_OSCC": "profile_Mutograph_OSCC.txt"}
 
-RS671_REF, RS671_ALT = "G", "A"          # as selected in 3_rs671.sh (REF="G" && ALT="A")
+RS671_REF, RS671_ALT = "G", "A"          # genotype file: bcftools query -r chr12:111803962-111803962 -i 'REF="G" && ALT="A"'
+                                         #   -f '[%SAMPLE\t%GT\t%DP\t%GQ\t%FT\n]' <joint VCF of the cohort>
 DEL_HOM_CUT, DEL_HET_CUT = 0.25, 0.75    # depth-ratio cut-offs
 
 COLUMNS = ["cohort", "sample", "Ancestry",
@@ -113,7 +114,7 @@ def read_patients(path):
 def read_rs671(path, warn):
     """Returns (dict sample -> (GT, filter), status) with status in missing / empty / ok."""
     if not os.path.isfile(path):
-        warn("rs671 file not found (run 3_rs671.sh for this cohort): " + path)
+        warn("rs671 file not found, the rs671 columns are NA for this cohort: " + path)
         return {}, "missing"
     table = {}
     with open(path) as fh:
