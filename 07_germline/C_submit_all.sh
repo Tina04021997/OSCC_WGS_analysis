@@ -81,4 +81,3 @@ for c in ${COHORTS}; do
 done
 echo
 echo "Follow the jobs:   squeue -u \$USER"
-echo "When all are gone: bash C_check.sh"
