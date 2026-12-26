@@ -1,0 +1,12 @@
+sample	purity	baseline_copies	baf_from_spread	note
+HNC3801_A	0.18	2	no	VAF only
+HNC4012_A	0.18	2	no	VAF and four segments
+HNC8428_A	0.18	2	no	VAF only, flat genome
+HNC8570_A	0.19	2	no	VAF only
+TCGA-CN-5358_A	0.16	2	no	VAF and four segments
+TCGA-CQ-5325_A	0.20	2	no	VAF and three segments
+TCGA-CQ-A4CH_A	0.13	2	no	VAF and chr13
+TCGA-CR-6492_A	0.15	2	no	VAF and chr5q
+TCGA-CV-A468_A	0.17	2	no	VAF only, flat genome
+PD53764_A	0.40	4	yes	doubled genome; BAF segmentation found no imbalance
+PD53767_A	0.18	2	no	very noisy LogR; copy number likely not evaluable

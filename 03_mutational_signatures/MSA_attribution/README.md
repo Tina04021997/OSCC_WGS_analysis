@@ -1,0 +1,4 @@
+This note describes how to do decompose_fit in SPA and then MSA for de novo sig identification.
+1. After running SPE (De novo), take the sig obtained as SPA decompose_fit input (/path/to/OSCC_project/Mutational_signature/output_extractor_OSCC_SBS288_30sig/SBS288/All_Solutions/SBS288_16_Signatures/Signatures/SBS288_S16_Signatures.txt) and the individual counts /path/to/OSCC_project/Mutational_signature/SBS288/SBS288_concatenated_OSCC.all
+2. When running SPA decompose_fit, exclude the signatures that are irrelevant to the cohort
+3. Than, use the SPA decompose_fit result (/path/to/OSCC_project/Mutational_signature/SPA_MSA/OSCC_decompose_fit_v3.6/Decompose_Solution/Signatures/Decompose_Solution_Signatures.txt) and the mutation matrix for this cohort as inputs for MSA assignment (/path/to/OSCC_project/Mutational_signature/SBS96/OSCC_all/SBS96_merged_OSCC_raw.all)

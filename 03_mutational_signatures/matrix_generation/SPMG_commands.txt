@@ -1,0 +1,95 @@
+######### De novo extraction
+0. Individual samples SPMG
+for file in $(cat ../sample.txt); do mkdir ${file}; done
+
+for file in $(cat ../sample.txt); do cp ../TMB/${file}_final.vcf ./${file}/${file}.vcf; done
+
+
+
+# Activate env
+source /path/to/anaconda3/etc/profile.d/conda.sh
+source ~/.bashrc
+conda activate sptools
+
+$ python3
+>>> from SigProfilerMatrixGenerator.scripts import SigProfilerMatrixGeneratorFunc as matGen
+>>> with open('/path/to/TCGA_cohort/analysis2/list.txt', 'r') as file:
+    for line in file:
+        line = line.strip()
+        matrices = matGen.SigProfilerMatrixGeneratorFunc(line, "GRCh38", "./"+line+"/",plot=True, exome=False, bed_file=None, chrom_based=False, tsb_stat=False, seqInfo=False, cushion=100)
+
+1. Concatenate all files:
+import pandas as pd
+import glob
+import os
+
+def concatenate_mutation_files(directory_path, file_pattern="*.all"):
+    """
+    Concatenate multiple mutation files by combining their count columns.
+    
+    Args:
+        directory_path: Path to directory containing mutation files
+        file_pattern: Pattern to match mutation files (default: "*.all")
+    
+    Returns:
+        pandas DataFrame with MutationType column + all patient count columns
+    """
+    # Get list of all mutation files
+    file_paths = glob.glob(os.path.join(directory_path, file_pattern))
+    
+    if not file_paths:
+        raise ValueError(f"No files found matching pattern {file_pattern}")
+    
+    # Read first file to get MutationType column
+    first_file = file_paths[0]
+    result_df = pd.read_csv(first_file, sep='\t', header=0)
+    
+    # Keep only first column (MutationType) and second column (counts)
+    mutation_types = result_df.iloc[:, 0]
+    patient_id = os.path.basename(first_file).split('.')[0]
+    result_df = pd.DataFrame({
+        result_df.columns[0]: mutation_types,
+        patient_id: result_df.iloc[:, 1]
+    })
+    
+    # Process remaining files
+    for file_path in file_paths[1:]:
+        patient_id = os.path.basename(file_path).split('.')[0]
+        
+        try:
+            df = pd.read_csv(file_path, sep='\t', header=0)
+            
+            # Add just the second column (counts) with patient ID as column name
+            result_df[patient_id] = df.iloc[:, 1].values
+            
+        except Exception as e:
+            print(f"Error processing {file_path}: {str(e)}")
+            continue
+    
+    return result_df
+
+# Example usage:
+if __name__ == "__main__":
+    directory = "./"
+    
+    try:
+        # Concatenate all mutation files
+        result = concatenate_mutation_files(directory)
+        
+        # Display first few rows
+        print("\nFirst few rows:")
+        print(result.head())
+        
+        # Save to file
+        output_file = "ID83_concatenated_TW_betel_chewer.all"
+        result.to_csv(output_file, sep='\t', index=False)
+        print(f"\nSaved concatenated data to {output_file}")
+        
+        # Print stats
+        print(f"\nProcessed {result.shape[1] - 1} patients")
+        print(f"Number of mutation types: {result.shape[0]}")
+        print(f"\nTotal mutations per patient:")
+        print(result.iloc[:, 1:].sum())
+        
+    except Exception as e:
+        print(f"Error: {str(e)}")

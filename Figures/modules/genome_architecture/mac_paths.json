@@ -1,0 +1,46 @@
+{
+ "profile.TW": "/path/to/OSCC_project/Figures/inputs/profiles/profile_TW_OSCC.txt",
+ "profile.TCGA": "/path/to/OSCC_project/Figures/inputs/profiles/profile_TCGA_OSCC.txt",
+ "profile.Mutographs": "/path/to/OSCC_project/Figures/inputs/profiles/profile_Mutograph_OSCC.txt",
+ "convert": "/path/to/OSCC_project/Figure2/convert.txt",
+ "ascat.TW": "/path/to/OSCC_project/CN_signature/TW_OSCC/ASCAT_segments",
+ "ascat.TCGA": "/path/to/OSCC_project/CN_signature/TCGA_OSCC/ASCAT_segments",
+ "ascat.Mutographs": "/path/to/OSCC_project/CN_signature/Mutograph_OSCC/ASCAT_segments",
+ "tert": "/path/to/OSCC_project/Figure3_revision/TERT_promoter/out",
+ "delly.TW": "/path/to/OSCC_project/SV_signature/SPMG_input/TW",
+ "delly.TCGA": "/path/to/OSCC_project/SV_signature/SPMG_input/TCGA",
+ "delly.Mutographs": "/path/to/OSCC_project/SV_signature/SPMG_input/Mutograph",
+ "driver_status.TW": "/path/to/OSCC_project/Figure2/driver_status/TW_TSG_oncogene_status.csv",
+ "driver_status.TCGA": "/path/to/OSCC_project/Figure2/driver_status/TCGA_TSG_oncogene_status.csv",
+ "driver_status.Mutographs": "/path/to/OSCC_project/Figure2/driver_status/Mutograph_TSG_oncogene_status.csv",
+ "amplicon.TW": [
+  "/not_on_this_machine/AmpliconSuite"
+ ],
+ "amplicon.TCGA": [
+  "/not_on_this_machine/AmpliconSuite"
+ ],
+ "amplicon.Mutographs": [
+  "/not_on_this_machine/AmpliconSuite"
+ ],
+ "ascat_sc.TW": [
+  "/not_on_this_machine/ASCAT.sc"
+ ],
+ "ascat_sc.TCGA": [
+  "/not_on_this_machine/ASCAT.sc"
+ ],
+ "ascat_sc.Mutographs": [
+  "/not_on_this_machine/ASCAT.sc"
+ ],
+ "telomerecat.TW": "/path/to/OSCC_project/Figures/inputs/telomerecat/TW_OSCC_telomerecat_t75_tumour_normal.tsv",
+ "telomerecat.TCGA": "/path/to/OSCC_project/Figures/inputs/telomerecat/TCGA_OSCC_telomerecat_t75_tumour_normal.tsv",
+ "telomerecat.Mutographs": "/path/to/OSCC_project/Figures/inputs/telomerecat/Mutograph_OSCC_telomerecat_t75_tumour_normal.tsv",
+ "kataegis_vcf": "/path/to/OSCC_project/SPCluster/Cluster_plots/Kataegis/vcf",
+ "omikli_vcf": "/path/to/OSCC_project/SPCluster/Cluster_plots/Omikli/vcf",
+ "kataegis_matrix": "/path/to/OSCC_project/SPCluster/Cluster_plots/SPE/Kateagis.SBS96.all",
+ "omikli_matrix": "/path/to/OSCC_project/SPCluster/Cluster_plots/SPE/Omikli.SBS96.all",
+ "kataegis_solution": "/path/to/OSCC_project/SPCluster/Cluster_plots/SPE/output_extractor_Kateagis_SBS96/SBS96/All_Solutions/SBS96_3_Signatures",
+ "omikli_solution": "/path/to/OSCC_project/SPCluster/Cluster_plots/SPE/output_extractor_Omikli_SBS96/SBS96/All_Solutions/SBS96_6_Signatures",
+ "sbs96": "/path/to/OSCC_project/Figure3_revision/SBS96_merged_OSCC_raw.all",
+ "gistic_pooled": "/path/to/OSCC_project/GISTIC2/OSCC_pooled",
+ "shatterseek": "/path/to/OSCC_project/Figure3_revision/ShatterSeek/out"
+}

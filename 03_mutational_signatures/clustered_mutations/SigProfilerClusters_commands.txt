@@ -1,0 +1,7 @@
+STEP A
+from SigProfilerSimulator import SigProfilerSimulator as sigSim
+sigSim.SigProfilerSimulator("TW", "/path/to/OSCC_project/SigProfilerCluster/NIH/vcf/", "GRCh38", contexts=["96"], simulations=100, chrom_based=False)
+
+STEP B
+from SigProfilerClusters import SigProfilerClusters as hp
+hp.analysis("TW", "GRCh38", "96", ["96"], "/path/to/OSCC_project/SigProfilerCluster/NIH/vcf/", analysis="all", sortSims=True, subClassify=True, correction=True, calculateIMD=True, includedVAFs=True, variant_caller="standard")

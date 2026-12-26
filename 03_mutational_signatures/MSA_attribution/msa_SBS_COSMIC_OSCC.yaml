@@ -1,0 +1,109 @@
+# ==========================================================================
+# Dedicated MSA 3.0 (Nextflow DSL2) runner config.
+#
+# This wrapper does one thing: run MSA 3.0 on a mutation matrix with a signature
+# file and a pre-configured parameter set. It is fully standalone -- it does NOT
+# depend on any upstream analysis.
+#
+# Only the fields for the subcommands that are run are required; msa.py errors
+# clearly (naming the field) if one is missing.
+# Signatures are 100% user-driven -- listed under `runs:`.
+# ==========================================================================
+
+msa:
+  dataset: OSCC_SBS_COSMIC               # MSA --dataset (labels the outputs)
+  output_folder: /path/to/OSCC_project/Mutational_signature/SPA_MSA   # results -> {}/results, scripts -> {}/scripts, logs -> {}/logs
+  msa_home: /path/to/software/MSA   # PRISTINE MSA 3.0 checkout (never edited)
+  nxf_ver: ""                       # leave empty to use the env's nextflow (must be DSL2, >=21.04).
+                                    # Only pin a version if that launcher build is cached.
+
+conda:
+  conda_sh: /path/to/anaconda3/etc/profile.d/conda.sh
+  env_name: env_nf                 # env providing nextflow (DSL2) + python
+
+compute:
+  mode: slurm
+  slurm:
+    partition: "platinum"
+    qos: "SLURM_QOS"
+    account: "SLURM_ACCOUNT"
+    cpus: 32
+    time: "30:00:00"
+    mem: 250G
+    poll_interval_sec: 60
+  local:
+    cpus: 32
+
+inputs:
+  # The mutation matrix to attribute: ANY SigProfiler matrix, e.g. MyProject.SBS96.all
+  # It is handed to MSA 3.0 as --input_mutation_table and converted internally -- no
+  # pre-conversion step. A `runs:` entry may override this with its own `matrix_file:`.
+  matrix_file: /path/to/OSCC_project/Mutational_signature/SBS288/SBS288_concatenated_OSCC.all
+
+# One MSA run per entry (e.g. different signature sets or mutation types against the
+# same matrix). Each needs a signature_file; matrix_file is optional per run.
+runs:
+  # Run 1: COSMIC v3.6 signatures, 96 channels -> results/MSA_OSCC_COSMIC_v3.6
+  - label: COSMIC_v3.6
+    mutation_type: SBS
+    sbs_context: 96
+    signature_file: /path/to/OSCC_project/Mutational_signature/SPA_MSA/OSCC_decompose_fit_v3.6/Decompose_Solution/Signatures/Decompose_Solution_Signatures.txt
+    matrix_file: /path/to/OSCC_project/Mutational_signature/SBS96/OSCC_all/SBS96_merged_OSCC_raw.all
+
+  # Run 2: the 16 de novo signatures, 288 channels -> results/MSA_OSCC_DENOVO_288
+  - label: DENOVO_288
+    mutation_type: SBS
+    sbs_context: 288
+    signature_file: /path/to/OSCC_project/Mutational_signature/output_extractor_OSCC_SBS288_30sig/SBS288/All_Solutions/SBS288_16_Signatures/Signatures/SBS288_S16_Signatures.txt      # the de novo file given to decompose_fit
+    matrix_file: /path/to/OSCC_project/Mutational_signature/SBS288/SBS288_concatenated_OSCC.all
+
+penalties:
+  # Penalty scan, applied via a generated Nextflow -c override; the MSA_3 install is untouched.
+  # signatures_to_deprioritise: ['SBS288E']
+  weak_thresholds:  ['0.0010','0.0020','0.0030','0.0040','0.0050','0.0060','0.0070','0.0080','0.0090','0.0100','0.0200']
+  strong_thresholds: ['0.0000']
+  outlier_ratio_threshold: 3.0       # `check-penalties` flags when selected/average >= this
+  auto_rerun: false                  # if true, `all` re-runs outliers with culprits deprioritised
+  signatures_to_deprioritise: []     # EMPTY by default; populate only from an initial run's check
+  signatures_to_prioritise: []       # EMPTY by default (means all signatures)
+  # ---- Full MSA nextflow parameter set. Defaults are MSA's own
+  #      run_auto_optimised_analysis_SBS_Synthetic.nf values; every entry is written verbatim into
+  #      the generated -c override and applied to the MSA 3.0 run (weak/strong/deprioritise/
+  #      prioritise above are the primary knobs and are not duplicated here).
+  msa_params:
+    number_of_samples: -1
+    run_only_simulations: false
+    number_of_simulated_samples: -1
+    add_noise: true
+    noise_type: gaussian             # gaussian | poisson | negative_binomial
+    noise_stdev: 10                  # % of sample burden
+    zero_inflation_threshold: 0.1
+    run_only_optimisation: false
+    optimised: true
+    optimisation_strategy: removal    # removal | addition | add-remove
+    bootstrap_method: binomial        # binomial | multinomial | residuals | classic | bootstrap_residuals
+    number_of_bootstrapped_samples_in_optimisation: 100
+    number_of_bootstrapped_samples: 1000
+    confidence_level: 0.95
+    use_absolute_attributions: false
+    metric_to_prioritise: specificity
+    metric_threshold: 0.95
+    no_CI_for_penalties: true         # .nf default = point-estimate specificity for choosing the
+                                      # optimal penalty. false = confidence-interval specificity,
+                                      # which does not over-penalise hard-to-fit signatures.
+    calculate_penalty_on_average: false
+    signature_attribution_thresholds: "0..20"
+    # MSA-internal plotting. plot_signatures=true CRASHES the MSA 3.0 run: its plot_spectra
+    # 'signatures' step looks for a non-staged signature_tables/<prefix>_conv_<TYPE>_signatures.csv
+    # when --signatures_file is used, so it is false here.
+    # (plot_input_spectra drives the separate 'mutation_spectra' plots; set false too if it fails.)
+    plot_optimisation_plots: true
+    plot_bootstrap_attributions: true
+    plot_metrics: true
+    plot_signatures: false
+    plot_input_spectra: true
+    plot_fitted_spectra: false
+    plot_residuals: false
+    show_poisson_errors: false
+    show_strands: false
+    show_nontranscribed_region: false

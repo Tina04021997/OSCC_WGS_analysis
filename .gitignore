@@ -1,0 +1,26 @@
+# system and editor files
+.DS_Store
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# results and input tables (patient-level data stay out of the repository)
+Figures/out/
+Figures/logs/
+Figures/inputs/
+Figures/panels/out/
+Figures/modules/*/out/
+Figures/modules/*/inputs/
+Figures/modules/*/*/out/
+Figures/modules/*/*/inputs/
+Figures/modules/*/fonts/
+logs/
+*.bam
+*.bai
+*.cram
+*.crai
+*.vcf
+*.vcf.gz
+*.maf
+*.maf.gz
+*.xlsx
